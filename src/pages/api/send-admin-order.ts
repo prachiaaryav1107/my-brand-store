@@ -30,7 +30,7 @@ export const POST: APIRoute = async ({ request }) => {
     // Construct professional HTML for Admin Notification including Image Preview & Attachment
     const adminHtmlContent = `
       <div style="font-family: Arial, sans-serif; background-color: #09090b; color: #f4f4f5; padding: 30px; border-radius: 12px; max-width: 600px; margin: 0 auto;">
-        <h2 style="color: #fbbf24; border-bottom: 2px solid #3f3f46; padding-bottom: 10px;">⚡ New Vinncrest Order (50x50mm Studio Dispatch)</h2>
+        <h2 style="color: #fbbf24; border-bottom: 2px solid #3f3f46; padding-bottom: 10px;">New Vinncrest Order (50x50mm Studio Dispatch)</h2>
         <p style="font-size: 14px;"><strong>Order ID:</strong> <span style="color: #fbbf24; font-family: monospace;">${orderId}</span></p>
         
         <h3 style="color: #fbbf24; margin-top: 20px; font-size: 16px;">Customer Details</h3>

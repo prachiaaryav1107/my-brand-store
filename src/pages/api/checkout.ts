@@ -30,7 +30,7 @@ export const POST: APIRoute = async ({ request }) => {
     // Construct professional HTML for Admin Notification
     const adminHtmlContent = `
       <div style="font-family: Arial, sans-serif; background-color: #09090b; color: #f4f4f5; padding: 30px; border-radius: 12px;">
-        <h2 style="color: #fbbf24; border-bottom: 2px solid #3f3f46; padding-bottom: 10px;">⚡ New Vinncrest Order Received</h2>
+        <h2 style="color: #fbbf24; border-bottom: 2px solid #3f3f46; padding-bottom: 10px;">New Vinncrest Order Received</h2>
         <p><strong>Order ID:</strong> ${orderId}</p>
         
         <h3 style="color: #fbbf24; margin-top: 20px;">Customer Details</h3>
@@ -60,7 +60,7 @@ export const POST: APIRoute = async ({ request }) => {
     // Construct professional HTML Receipt for Customer
     const customerHtmlContent = `
       <div style="font-family: Arial, sans-serif; background-color: #09090b; color: #f4f4f5; padding: 30px; border-radius: 12px;">
-        <h2 style="color: #fbbf24; border-bottom: 2px solid #3f3f46; padding-bottom: 10px;">⚡ Thank You for Your Order with Vinncrest!</h2>
+        <h2 style="color: #fbbf24; border-bottom: 2px solid #3f3f46; padding-bottom: 10px;">Thank You for Your Order with Vinncrest!</h2>
         <p>Hi ${customerName},</p>
         <p>We have successfully received your custom magnet order! Our studio artisans are preparing your high-gloss magnetic prints for express dispatch within 24-48 hours.</p>
         
@@ -107,7 +107,7 @@ export const POST: APIRoute = async ({ request }) => {
         body: JSON.stringify({
           from: 'Vinncrest Studio <support@vinncrest.com>',
           to: [customerEmail],
-          subject: `Thank You for Your Order with Vinncrest! ⚡ (${orderId})`,
+          subject: `Thank You for Your Order with Vinncrest! (${orderId})`,
           html: customerHtmlContent
         })
       });
