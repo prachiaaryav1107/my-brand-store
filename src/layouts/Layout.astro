@@ -8,7 +8,7 @@ const { title, description = "Vinncrest — Obsidian & Gold custom magnets, crys
 import "../styles/global.css";
 import CartDrawer from "../components/CartDrawer.astro";
 import PaymentModal from "../components/PaymentModal.astro";
-import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/astro/components';
+import { Show, SignInButton, UserButton } from '@clerk/astro/components';
 ---
 
 <!doctype html>
@@ -43,25 +43,25 @@ import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/astro/comp
             <span>🧲</span> Custom Magnet Studio
           </a>
           <a href="/#products" class="text-slate-300 hover:text-amber-400 transition">Catalog</a>
-          <SignedIn>
+          <Show when="signed-in">
             <button id="nav-projects-btn" class="open-saved-designs-btn text-slate-300 hover:text-amber-400 transition cursor-pointer">
               My Projects
             </button>
-          </SignedIn>
-          <SignedOut>
+          </Show>
+          <Show when="signed-out">
             {/* @ts-ignore */}
             <SignInButton mode="modal" class="text-slate-300 hover:text-amber-400 transition font-medium cursor-pointer">
               Sign In
             </SignInButton>
-          </SignedOut>
-          <SignedIn>
+          </Show>
+          <Show when="signed-in">
             <UserButton />
-          </SignedIn>
+          </Show>
         </div>
         <div class="flex items-center gap-3">
-          <SignedIn>
+          <Show when="signed-in">
             <UserButton />
-          </SignedIn>
+          </Show>
           <!-- Cart Button -->
           <button class="open-cart-btn relative w-11 h-11 rounded-xl bg-zinc-900 border border-amber-500/30 hover:border-amber-400 text-amber-400 flex items-center justify-center transition shadow-md">
             <span>🛒</span>
